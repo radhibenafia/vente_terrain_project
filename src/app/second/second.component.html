@@ -1,0 +1,29 @@
+<div *ngIf="isLoading">Chargement...</div>
+
+<div *ngIf="errorMessage" class="error">
+    {{ errorMessage }}
+</div>
+
+<!-- Formulaire d'ajout d'utilisateur -->
+<div>
+    <h3>Ajouter un utilisateur</h3>
+    <label for="name">Nom:</label>
+    <input type="text" id="name" [(ngModel)]="newUser.name" placeholder="Entrez le nom" />
+
+    <label for="email">Email:</label>
+    <input type="email" id="email" [(ngModel)]="newUser.email" placeholder="Entrez l'email" />
+
+    <button (click)="addUser()">Ajouter Utilisateur</button>
+</div>
+
+<!-- Affichage des utilisateurs -->
+<ul *ngIf="!isLoading && users.length > 0">
+    <li *ngFor="let user of users">
+        <strong>{{ user.name }}</strong> (<a href="mailto:{{ user.email }}">{{ user.email }}</a>)
+    </li>
+</ul>
+
+<!-- Afficher un message si aucun utilisateur n'est trouvé -->
+<div *ngIf="!isLoading && users.length === 0">
+    Aucun utilisateur trouvé.
+</div>

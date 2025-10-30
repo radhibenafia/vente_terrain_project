@@ -1,0 +1,79 @@
+<div class="immobilier-container">
+    <h1>Liste des terrains immobiliers</h1>
+
+    <br>
+    <br>
+    <br>
+
+    <!-- Section pour les terrains "Vendu" -->
+    <h2>Terrains Vendus</h2>
+    <br>
+    <br>
+    <div class="terrain-cards">
+        <div class="card" *ngFor="let terrain of radhiData">
+            <div class="card-content"
+                *ngIf="terrain.statut === 'vendu' && terrain.nom && terrain.owner && terrain.place && terrain.superficie">
+                <div class="terrain-image">
+                    <img *ngIf="terrain.imageUrl" [src]="terrain.imageUrl" alt="Image du terrain" class="terrain-img" />
+                </div>
+                <h3>{{ terrain.nom }}</h3>
+                <p><strong>Propriétaire :</strong> {{ terrain.owner }}</p>
+                <p><strong>Lieu :</strong> {{ terrain.place }}</p>
+                <p><strong>Superficie :</strong> {{ terrain.superficie }} m²</p>
+                <p><strong>Statut :</strong> {{ terrain.statut }}</p>
+                <p><strong>Description :</strong> {{ terrain.description }}</p>
+            </div>
+        </div>
+    </div>
+
+    <br>
+    <br>
+
+    <!-- Section pour les terrains "Disponible" -->
+    <h2>Terrains Disponibles</h2>
+    <br>
+    <br>
+    <div class="terrain-cards">
+        <div class="card" *ngFor="let terrain of radhiData">
+            <div class="card-content"
+                *ngIf="terrain.statut === 'disponible' && terrain.nom && terrain.owner && terrain.place && terrain.superficie">
+                <div class="terrain-image">
+                    <img *ngIf="terrain.imageUrl" [src]="terrain.imageUrl" alt="Image du terrain" class="terrain-img" />
+                </div>
+                <h3>{{ terrain.nom }}</h3>
+                <p><strong>Propriétaire :</strong> {{ terrain.owner }}</p>
+                <p><strong>Lieu :</strong> {{ terrain.place }}</p>
+                <p><strong>Superficie :</strong> {{ terrain.superficie }} m²</p>
+                <p><strong>Statut :</strong> {{ terrain.statut }}</p>
+                <p><strong>Description :</strong> {{ terrain.description }}</p>
+                <!-- Ajout du bouton "Acheter" pour les terrains disponibles -->
+                <button class="acheter-btn" (click)="acheterTerrain(terrain)">
+                    Acheter
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <br>
+    <br>
+
+    <!-- Section pour les terrains "En Cours" -->
+    <h2>Terrains En Cours</h2>
+    <br><br>
+    <div class="terrain-cards">
+        <div class="card" *ngFor="let terrain of radhiData">
+            <div class="card-content"
+                *ngIf="terrain.statut === 'encours' && terrain.nom && terrain.owner && terrain.place && terrain.superficie">
+                <div class="terrain-image">
+                    <img *ngIf="terrain.imageUrl" [src]="terrain.imageUrl" alt="Image du terrain" class="terrain-img" />
+                </div>
+                <h3>{{ terrain.nom }}</h3>
+                <p><strong>Propriétaire :</strong> {{ terrain.owner }}</p>
+                <p><strong>Lieu :</strong> {{ terrain.place }}</p>
+                <p><strong>Superficie :</strong> {{ terrain.superficie }} m²</p>
+                <p><strong>Statut :</strong> {{ terrain.statut }}</p>
+                <p><strong>Description :</strong> {{ terrain.description }}</p>
+            </div>
+        </div>
+    </div>
+</div>

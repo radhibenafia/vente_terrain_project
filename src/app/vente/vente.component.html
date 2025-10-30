@@ -1,0 +1,53 @@
+<div class="vente-container">
+    <h1>Détails du terrain acheté</h1>
+    <div class="terrain-details">
+        <div class="detail-card">
+            <h2>Nom du Terrain</h2>
+            <p>{{ nom }}</p>
+        </div>
+
+        <div class="detail-card">
+            <h2>Description</h2>
+            <p>{{ description }}</p>
+        </div>
+
+        <div class="detail-card">
+            <h2>Propriétaire</h2>
+            <p>{{ owner }}</p>
+        </div>
+
+        <div class="detail-card">
+            <h2>Lieu</h2>
+            <p>{{ place }}</p>
+        </div>
+
+        <div class="detail-card">
+            <h2>Superficie</h2>
+            <p>{{ superficie }} m²</p>
+        </div>
+
+        <div class="detail-card">
+            <h2>Nom d'utilisateur</h2>
+            <p>{{ username }}</p>
+        </div>
+    </div>
+
+    <!-- Champs pour le prix proposé et le type de paiement -->
+    <div class="input-section">
+        <div class="input-group">
+            <label for="prixPropose">Prix proposé (€):</label>
+            <input type="number" id="prixPropose" [(ngModel)]="prixPropose" placeholder="Entrez le prix proposé">
+        </div>
+
+        <div class="input-group">
+            <label for="typePaiement">Type de paiement:</label>
+            <select id="typePaiement" [(ngModel)]="typePaiement">
+                <option value="liquide">Liquide</option>
+                <option value="cheque">Chèque</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Bouton pour soumettre l'achat -->
+    <button class="buy-button" (click)="submitForm()">Finaliser l'achat</button>
+</div>

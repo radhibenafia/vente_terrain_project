@@ -1,0 +1,55 @@
+<div class="terrain-container">
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>Menu</h2>
+        <ul>
+            <li>
+                <button class="sidebar-button" (click)="navigateTo('ajout')" [class.active]="isActive('ajout')"> AJOUT
+                    DE TERRAIN</button>
+            </li>
+            <li>
+                <button class="sidebar-button" (click)="navigateTo('profile')" [class.active]="isActive('profile')">
+                    PROFILE</button>
+            </li>
+            <li>
+                <button class="sidebar-button" (click)="navigateTo('immobilier')"
+                    [class.active]="isActive('immobilier')">
+                    IMMOBILIER</button>
+            </li>
+            <li>
+                <button class="sidebar-button" (click)="navigateTo('protestation')"
+                    [class.active]="isActive('protestation')">
+                    PROTESTATION</button>
+            </li>
+            <li>
+                <button class="sidebar-button" (click)="navigateTo('agricole')" [class.active]="isActive('agricole')">
+                    Ajout terrain agricole</button>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Contenu Principal -->
+    <div class="main-content">
+        <h1>Bienvenue cher client, votre email de participation {{ username || 'Invité' }}. Il y a un problème ? Allez
+            au
+            protestation et envoyez votre rapport.</h1>
+        <p>Voici les terrains disponibles :</p>
+
+        <!-- Liste des terrains affichée sous forme de cartes -->
+        <div *ngFor="let terrain of terrains; let i = index" class="card"
+            [ngClass]="{'expanded': expandedCardIndex === i}" (click)="toggleExpansion(i)">
+
+            <div class="card-content">
+                <h3 class="card-title">{{ terrain.nom }}</h3>
+                <p class="card-text">Description: {{ terrain.description }}</p>
+                <p class="card-text">Place: {{ terrain.place }} €</p>
+                <p class="card-text">Statut: {{ terrain.statut }}</p>
+                <p class="card-text">Superficie: {{ terrain.superficie }} m²</p>
+                <p class="card-text">Owner: {{ terrain.owner }}</p>
+
+                <!-- Affichage du bouton uniquement si le statut est "disponible" -->
+                <button *ngIf="terrain.statut === 'disponible'" (click)="reserveTerrain(terrain)">Réserver</button>
+            </div>
+        </div>
+    </div>
+</div>
